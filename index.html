@@ -15,7 +15,7 @@
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&icon_names=add,attractions,backpack,beach_access,bed,bedtime,castle,check,check_circle,checklist,checkroom,cloud,cloud_done,cloud_off,cloud_sync,cloud_upload,confirmation_number,cookie,credit_card,directions_boat,directions_bus,directions_car,downhill_skiing,edit,edit_note,event,event_available,face,flight,foggy,gondola_lift,group,headphones,hiking,icecream,link,local_cafe,local_drink,local_taxi,location_on,luggage,map,menu_book,near_me,open_in_new,park,partly_cloudy_day,payments,pending,pets,photo_library,pool,public,push_pin,rainy,restaurant,route,sailing,savings,schedule,settings,shopping_bag,sticky_note_2,sunny,thunderstorm,toys,train,umbrella,weather_snowy&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&icon_names=add,attractions,auto_stories,backpack,beach_access,bed,bedtime,castle,check,check_circle,checklist,checkroom,cloud,cloud_done,cloud_off,cloud_sync,cloud_upload,confirmation_number,cookie,credit_card,directions_boat,directions_bus,directions_car,downhill_skiing,edit,edit_note,event,event_available,face,flight,foggy,gondola_lift,group,headphones,hiking,hourglass_empty,icecream,link,local_cafe,local_drink,local_taxi,location_on,luggage,map,menu_book,near_me,open_in_new,park,partly_cloudy_day,payments,pending,pets,photo_library,pool,public,push_pin,rainy,restaurant,route,sailing,savings,schedule,settings,shopping_bag,sticky_note_2,sunny,thunderstorm,toys,train,umbrella,weather_snowy&display=block">
 <title>여행</title>
 <style>
 /* Aussehen „Bordkarte“: hellblauer Himmel, weiße Tickets mit Abrisskante und Strichcode, Navy-Schrift, Koralle als Akzent.
@@ -261,6 +261,9 @@ h2:first-child { margin-top: 2px; }
 .it .t { font-weight: 700; font-size: 16.5px; line-height: 1.35; overflow-wrap: anywhere; }
 .it .m { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 14px; color: var(--muted); align-items: center; }
 .it .m .tm { color: var(--c); font-weight: 700; }
+.it .ds { font-size: 14px; line-height: 1.4; color: var(--ink); opacity: .78; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.pop-ds { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--muted); max-width: 240px; }
+.wiki-btn { margin-top: 6px; }
 .it .nt { font-size: 14px; color: var(--muted); white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .ok { color: var(--ok); font-weight: 700; }
 .todo { color: var(--warn); font-weight: 700; }
@@ -483,7 +486,7 @@ const T = {
     next: '다음 여행', back: '여행', tabs: { plan: '일정', book: '예약', money: '가계부', check: '할 일·짐', memo: '메모', today: '오늘', eat: '맛집' },
     cats: { move: '이동', stay: '숙소', food: '맛집', cafe: '카페', see: '관광', shop: '쇼핑', etc: '기타' }, dayNo: '{n}일차', today: '오늘', cand: '날짜 미정 · 후보', addHere: '+ 추가',
     addItem: '+ 일정', noItems: '아직 일정이 없어요', night: '숙박 {a}/{b}박', checkout: '체크아웃', booked: '예약완료', newItem: '새 일정', editItem: '일정 고치기', title: '이름', titlePh: '예: 점심 - 이치란',
-    date: '일정 (날짜)', endStay: '체크아웃 날짜', endMove: '돌아오는 날 (왕복이면)', time: '시간', timePh: '예: 15:00-16:30', isBooked: '예약 완료', cost: '비용', notes: '주요내용', save: '저장',
+    date: '일정 (날짜)', endStay: '체크아웃 날짜', endMove: '돌아오는 날 (왕복이면)', time: '시간', timePh: '예: 15:00-16:30', isBooked: '예약 완료', cost: '비용', notes: '주요내용', save: '저장', desc: '간단한 설명', descPh: '예: 백제 때 만든 연못, 7월에 연꽃이 예뻐요', descWiki: '위키백과에서 가져오기', descBusy: '찾는 중…', descNone: '위키백과에서 못 찾았어요. 직접 적어 주세요.', wiki: '위키백과',
     cancel: '취소', del: '삭제', delItemQ: '"{t}" 일정을 지울까요?', map: '구글 지도', copied: '복사했어요', bookDone: '예약 완료', bookOf: '{a} / {b}', stays: '숙소', moves: '이동', others: '그 밖의 예약',
     gaps: '숙소가 없는 밤', noBook: '예약할 것이 없어요. 아래 ‘+ 예약할 것’으로 넣거나, 일정 창에서 ‘예약할 것’을 고르면 여기 모여요.', total: '총 비용', inLocal: '현지 통화로 {x}', budgetOf: '예산 {b}', left: '{x} 남음',
     over: '{x} 초과', byCat: '종류별', rate: '환율', fetchRate: '오늘 환율로', rateOk: '오늘 환율로 바꿨어요', rateFail: '환율을 불러오지 못했어요', noRate: '환율이 없어서 유로로 못 바꾼 비용이 있어요', conv: '바로 환산',
@@ -527,7 +530,7 @@ const T = {
     cats: { move: 'Fahrt', stay: 'Unterkunft', food: 'Essen', cafe: 'Café', see: 'Ausflug', shop: 'Einkauf', etc: 'Sonstiges' }, dayNo: 'Tag {n}', today: 'Heute',
     cand: 'Ohne Datum · Ideen', addHere: '+ Hinzufügen', addItem: '+ Eintrag', noItems: 'Noch keine Einträge', night: 'Nacht {a}/{b}', checkout: 'Check-out',
     booked: 'gebucht', newItem: 'Neuer Eintrag', editItem: 'Eintrag bearbeiten', title: 'Name', titlePh: 'z. B. Mittagessen – Ichiran', date: 'Datum', endStay: 'Abreise',
-    endMove: 'Rückweg (bei Hin und Zurück)', time: 'Uhrzeit', timePh: 'z. B. 15:00-16:30', isBooked: 'gebucht', cost: 'Kosten', notes: 'Notiz', save: 'Speichern',
+    endMove: 'Rückweg (bei Hin und Zurück)', time: 'Uhrzeit', timePh: 'z. B. 15:00-16:30', isBooked: 'gebucht', cost: 'Kosten', notes: 'Notiz', save: 'Speichern', desc: 'Kurzbeschreibung', descPh: 'z. B. Teich aus der Baekje-Zeit, im Juli Lotusblüte', descWiki: 'Aus Wikipedia holen', descBusy: 'Suche …', descNone: 'Nicht in Wikipedia gefunden – bitte selbst eintragen.', wiki: 'Wikipedia',
     cancel: 'Abbrechen', del: 'Löschen', delItemQ: '„{t}“ löschen?', map: 'Google Maps', copied: 'Kopiert', bookDone: 'Gebucht', bookOf: '{a} von {b}', stays: 'Unterkünfte',
     moves: 'Fahrten', others: 'Weitere Buchungen', gaps: 'Nächte ohne Unterkunft', noBook: 'Nichts zu buchen. Wähle im Eintrag „zu buchen“, dann erscheint er hier.',
     total: 'Gesamt', inLocal: 'in Landeswährung {x}', budgetOf: 'Budget {b}', left: '{x} übrig', over: '{x} drüber', byCat: 'Nach Art', rate: 'Kurs',
@@ -1057,6 +1060,7 @@ function itemCard(it, tr, day, extra) {
     <span class="ic" aria-hidden="true">${ms(isOut ? 'luggage' : icon(it))}</span>
     <span class="ib"><span class="t">${isOut ? esc(t('checkout')) + ' · ' : ''}${it.title ? txo(tr, it.title) : '—'}</span>
     ${meta.length ? `<span class="m">${meta.join('')}</span>` : ''}
+    ${it.desc && !isOut ? `<span class="ds">${esc(it.desc)}</span>` : ''}
     ${notes && !isOut ? `<span class="nt">${esc(tx(tr, notes))}</span>` : ''}</span></button>`;
 }
 
@@ -1413,9 +1417,63 @@ function loadLeaflet() {
   });
   return leafletP;
 }
+// Kurze Beschreibung aus Wikipedia: Kandidaten in der Nähe (Koordinaten) und per Suche, nur wenn der Name passt
+// 위키백과에서 짧은 설명: 근처 문서와 검색 결과 중 이름이 맞는 것만
+const wkNorm = (s) => String(s || '').toLowerCase().replace(/\s*\(.*?\)\s*/g, '').replace(/[\s\-–·'’.,]/g, '');
+async function wikiDesc(name, loc, lang) {
+  const q = cleanName(name);
+  if (!q) return null;
+  const hangul = /[가-힣]/.test(q);
+  const src = hangul ? 'ko' : lang === 'ko' ? 'en' : lang; // lateinischer Name in koreanischer App: über en / 영어 이름이면 영어 위키를 거쳐 한국어로
+  const api = (l, p) => fetch(`https://${l}.wikipedia.org/w/api.php?` + new URLSearchParams({ format: 'json', formatversion: '2', origin: '*', ...p })).then((r) => { if (!r.ok) throw new Error('wiki ' + r.status); return r.json(); });
+  const nq = wkNorm(q);
+  const fits = (t) => { const n = wkNorm(t); return n && (n === nq || (n.includes(nq) && nq.length >= 2) || (nq.includes(n) && n.length >= 3)); };
+  let cand = [];
+  if (loc && isFinite(loc.lat)) {
+    const j = await api(src, { action: 'query', list: 'geosearch', gscoord: `${loc.lat}|${loc.lng}`, gsradius: '3000', gslimit: '30' });
+    cand = (j.query && j.query.geosearch || []).map((x) => x.title).filter(fits);
+  }
+  if (!cand.length) {
+    const j = await api(src, { action: 'query', list: 'search', srsearch: q, srlimit: '5' });
+    cand = (j.query && j.query.search || []).map((x) => x.title).filter(fits);
+  }
+  // genauer Name zuerst, dann der kürzeste / 이름이 똑같은 것 먼저, 그다음 짧은 것
+  cand.sort((a, b) => (wkNorm(b) === nq) - (wkNorm(a) === nq) || a.length - b.length);
+  // Zuerst der Name selbst als Titel (Weiterleitung: Duomo di Firenze → Florence Cathedral) / 먼저 이름 그대로 (넘겨주기 문서 포함)
+  cand = [...new Set([q, ...cand])];
+  for (const title of cand.slice(0, 4)) {
+    const want = lang === 'de' ? 'de' : 'ko';
+    const p = { action: 'query', prop: 'extracts|pageprops|langlinks|coordinates', exintro: '1', explaintext: '1', redirects: '1', titles: title, lllang: want };
+    let pg = ((await api(src, p)).query.pages || [])[0];
+    if (!pg || pg.missing || (pg.pageprops && 'disambiguation' in pg.pageprops)) continue;
+    // Gleichnamiger Ort weit weg: nicht nehmen / 이름은 같은데 멀리 있는 곳이면 건너뜀
+    const c = (pg.coordinates || [])[0];
+    if (c && loc && isFinite(loc.lat) && km(loc, { lat: c.lat, lng: c.lon }) > 30) continue;
+    let l = src;
+    if (src !== want) {
+      const ll = (pg.langlinks || [])[0];
+      if (!ll) continue;
+      pg = ((await api(want, { ...p, titles: ll.title, lllang: undefined })).query.pages || [])[0];
+      if (!pg || pg.missing) continue;
+      l = want;
+    }
+    const text = shortDesc(pg.extract || '');
+    if (text) return { text, url: `https://${l}.wikipedia.org/wiki/${encodeURIComponent(pg.title.replace(/ /g, '_'))}` };
+  }
+  return null;
+}
+// Ein bis zwei Sätze, höchstens ~140 Zeichen / 한두 문장, 140자쯤까지
+function shortDesc(s) {
+  s = s.replace(/\s*\([^()]*\)/g, '').replace(/\s+/g, ' ').trim();
+  const parts = s.match(/[^.!?。]+[.!?。]+(\s|$)|[^.!?。]+$/g) || [];
+  let out = '';
+  for (const x of parts) { if (out && (out + x).length > 140) break; out += x; if (out.length > 60) break; }
+  out = out.trim();
+  return out.length > 180 ? out.slice(0, 170).replace(/\s+\S*$/, '') + '…' : out;
+}
 function popupHtml(x) {
   const when = [x.date ? dayName(x.date, { month: 'short', day: 'numeric', weekday: 'short' }) : '', (x.time || '').split('\n')[0]].filter(Boolean).join(' · ');
-  return `<div class="pop"><b>${ms(icon(x))} ${esc(tx(trips[ui.trip], x.title))}</b>${esc(when)}<div class="row-btns"><a class="btn small" href="${esc(dirUrl(x))}" target="_blank" rel="noopener">${dirIcon(x)} ${esc(dirLabel(x))}</a>
+  return `<div class="pop"><b>${ms(icon(x))} ${esc(tx(trips[ui.trip], x.title))}</b>${esc(when)}${x.desc ? `<span class="pop-ds">${esc(x.desc)}</span>` : ''}<div class="row-btns"><a class="btn small" href="${esc(dirUrl(x))}" target="_blank" rel="noopener">${dirIcon(x)} ${esc(dirLabel(x))}</a>
     <button class="btn small ghost" data-act="edit-item" data-id="${x.id}" aria-label="${esc(t('editItem'))}">${ms('edit')}</button></div></div>`;
 }
 // ---------- Karten zeichnen (mehrere gleichzeitig) / 지도 그리기 (여러 개 동시에) ----------
@@ -2363,6 +2421,8 @@ function itemSheet(tr, it, defaults = {}) {
     <label class="fld" data-end><span data-endl>${esc(t(it.cat === 'stay' ? 'endStay' : 'endMove'))}</span><input class="in" type="date" name="end" value="${esc(it.end || '')}"></label></div>
     ${days.length ? `<div class="picks">${days.slice(0, 21).map((d) => `<button type="button" class="pill${allDays(it).includes(d) ? ' on' : ''}" data-pick="${d}">${esc(md(d))}</button>`).join('')}</div><p class="note" data-multi style="margin:4px 2px 0">${esc(t('multiDay'))}</p>` : ''}
     <label class="fld"><span>${esc(t('time'))}</span><textarea class="in" name="time" rows="${Math.min(4, (it.time || '').split('\n').length)}" style="min-height:46px" placeholder="${esc(t('timePh'))}">${esc(it.time || '')}</textarea></label>
+    <div class="fld" data-desc><span>${esc(t('desc'))}</span><textarea class="in" name="desc" rows="3" style="min-height:88px" placeholder="${esc(t('descPh'))}">${esc(it.desc || '')}</textarea>
+      <input type="hidden" name="descUrl" value="${esc(it.descUrl || '')}"><button type="button" class="btn small ghost wiki-btn" data-wiki>${ms('auto_stories')} ${esc(t('descWiki'))}</button></div>
     <label class="fld"><span>${esc(t('notes'))}</span><textarea class="in" name="notes" rows="4">${esc(it.notes || '')}</textarea></label>
     <div class="two"><label class="toggle"><input type="checkbox" name="need" ${needBook(it) ? 'checked' : ''}>${esc(t('bkNeed'))}</label>
     <label class="toggle"><input type="checkbox" name="booked" ${it.booked ? 'checked' : ''}>${esc(t('bkDone'))}</label></div>
@@ -2377,7 +2437,7 @@ function itemSheet(tr, it, defaults = {}) {
       <input class="in" name="locpaste" placeholder="${esc(t('locPaste'))}" style="margin-top:8px" autocomplete="off">
       <div class="geo-res" id="geo-res"></div></div>
     ${it.body ? `<div class="fld"><span>${esc(t('nBody'))}</span><div class="memo card" style="font-size:15px">${linkify(it.body)}</div></div>` : ''}
-    <div class="linkrow">${[...(it.links || []), ...((it.notes || '').match(URL_RE) || [])].filter((u) => /^https?:\/\//i.test(u)).map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${ms('link')} ${esc(hostOf(u))}</a>`).join('')}
+    <div class="linkrow">${it.descUrl ? `<a href="${esc(it.descUrl)}" target="_blank" rel="noopener">${ms('auto_stories')} ${esc(t('wiki'))}</a>` : ''}${[...(it.links || []), ...((it.notes || '').match(URL_RE) || [])].filter((u) => /^https?:\/\//i.test(u)).map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${ms('link')} ${esc(hostOf(u))}</a>`).join('')}
       ${inKorea(it) && naverUrl(it) ? `<a href="${esc(naverUrl(it))}" target="_blank" rel="noopener"><span class="nv" aria-hidden="true">N</span> ${esc(t('naver'))}</a>` : ''}${googleUrl(it) ? `<a href="${esc(googleUrl(it))}" target="_blank" rel="noopener">${ms('map')} ${esc(t('map'))}</a>` : ''}</div>
     <div class="acts">${isNew ? `<button type="button" class="btn ghost" data-act="close">${esc(t('cancel'))}</button>` : `<button type="button" class="btn danger" data-act="del-item" data-id="${it.id}">${esc(t('del'))}</button>`}<button class="btn">${esc(t('save'))}</button></div>
   </form>`, (p) => {
@@ -2388,8 +2448,21 @@ function itemSheet(tr, it, defaults = {}) {
       p.querySelector('[data-endl]').textContent = t(c === 'stay' ? 'endStay' : 'endMove');
     };
     syncEnd();
+    // Kurzbeschreibung: bei Sehenswürdigkeiten (oder wenn schon eine da ist) / 간단한 설명: 관광지이거나 이미 적혀 있으면
+    const syncDesc = () => { p.querySelector('[data-desc]').hidden = !(f.cat.value === 'see' || f.desc.value.trim()); };
+    syncDesc();
+    p.querySelector('[data-wiki]').addEventListener('click', async (e) => {
+      const b = e.currentTarget, old = b.innerHTML;
+      if (!f.title.value.trim()) { f.title.focus(); return; }
+      b.disabled = true; b.innerHTML = `${ms('hourglass_empty')} ${esc(t('descBusy'))}`;
+      try {
+        const r = await wikiDesc(f.title.value, loc, ui.lang);
+        if (r) { f.desc.value = r.text; f.descUrl.value = r.url; } else toast(t('descNone'));
+      } catch (err) { console.warn(err); toast(t('descNone')); }
+      b.disabled = false; b.innerHTML = old;
+    });
     f.addEventListener('change', (e) => {
-      if (e.target.name === 'cat') syncEnd();
+      if (e.target.name === 'cat') { syncEnd(); syncDesc(); }
       // 예약 완료를 체크하면 예약할 것도 체크, 예약할 것을 풀면 완료도 풂 / gebucht ⇒ zu buchen
       if (e.target.name === 'booked' && f.booked.checked) f.need.checked = true;
       if (e.target.name === 'need' && !f.need.checked) f.booked.checked = false;
@@ -2475,7 +2548,7 @@ function itemSheet(tr, it, defaults = {}) {
       const amount = parseAmount(f.amount.value);
       const x = {
         ...it, cat: f.cat.value || (defaults.eat ? 'food' : 'etc'), days: isSpanCat(f.cat.value) ? [] : [...picked].filter((d) => d !== f.date.value).sort(), title: f.title.value.trim(), date: f.date.value || '', end: (f.cat.value === 'stay' || f.cat.value === 'move') ? (f.end.value || '') : '',
-        time: f.time.value.trim(), notes: f.notes.value.trim(), booked: f.booked.checked, code: it.code || '',
+        time: f.time.value.trim(), notes: f.notes.value.trim(), desc: f.desc.value.trim(), descUrl: f.descUrl.value, booked: f.booked.checked, code: it.code || '',
         links: f.links.value.split(/\s+/).map((s) => s.trim()).filter((s) => /^https?:\/\//.test(s)),
         order: it.order ?? Date.now() / 1000,
       };
@@ -2485,6 +2558,7 @@ function itemSheet(tr, it, defaults = {}) {
       delete x.noBook;
       x.need = f.need.checked || f.booked.checked;
       if (!x.code) delete x.code;
+      if (!x.desc) { delete x.desc; delete x.descUrl; } else if (!x.descUrl) delete x.descUrl;
       if (!x.links.length) delete x.links;
       if (loc) x.loc = loc; else delete x.loc;
       if (f.ndb && f.ndb.value.startsWith('g:')) { x.grp = f.ndb.value.slice(2); delete x.ndb; }
