@@ -1726,7 +1726,7 @@ const isEat = (x) => x.cat === 'food' || x.cat === 'cafe';
 // Ein einzelnes Lokal ohne Unterkunft in der Nähe kommt zum nächsten Gebiet. Schlüssel = Unterkunft (sonst erstes Lokal), damit Umbenennen hält.
 // 지역: 가까운 맛집(40km 안, 이어서)끼리 한 지역. 위치 있는 숙소도 묶기·순서·이름에 씀.
 // 숙소 없이 혼자 떨어진 맛집 하나는 가까운 지역에 붙임. 열쇠 = 숙소 (없으면 첫 맛집) — 이름을 바꿔도 유지되게.
-const AREA_KM = 40;
+const AREA_KM = 40, LONE_KM = 120;
 const hasLoc = (x) => x.loc && isFinite(x.loc.lat);
 function eatAreas(tr) {
   const eats = itemsG(tr).filter((x) => isEat(x) && hasLoc(x));
@@ -1742,7 +1742,9 @@ function eatAreas(tr) {
     if (a.eats.length !== 1 || a.stays.length) continue; // inzwischen gewachsen / 그사이 다른 맛집이 붙었으면 그대로
     const rest = areas.filter((b) => b !== a && b.eats.length);
     if (!rest.length) continue;
-    const near = rest.reduce((m, b) => { const d = Math.min(...[...b.eats, ...b.stays].map((y) => km(a.eats[0].loc, y.loc))); return d < m[0] ? [d, b] : m; }, [Infinity, null])[1];
+    const [dist, near] = rest.reduce((m, b) => { const d = Math.min(...[...b.eats, ...b.stays].map((y) => km(a.eats[0].loc, y.loc))); return d < m[0] ? [d, b] : m; }, [Infinity, null]);
+    // Nur in der Nähe (Olbia → Sardinien ja, Sardinien → Toskana nein) / 가까울 때만 (올비아 → 사르데냐 O, 사르데냐 → 토스카나 X)
+    if (!near || !(dist <= LONE_KM)) continue;
     near.eats.push(...a.eats); a.eats = [];
   }
   areas = areas.filter((a) => a.eats.length);
