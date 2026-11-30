@@ -486,7 +486,7 @@ const T = {
     next: '다음 여행', back: '여행', tabs: { plan: '일정', book: '예약', money: '가계부', check: '할 일·짐', memo: '메모', today: '오늘', eat: '맛집' },
     cats: { move: '이동', stay: '숙소', food: '맛집', cafe: '카페', see: '관광', shop: '쇼핑', etc: '기타' }, dayNo: '{n}일차', today: '오늘', cand: '날짜 미정 · 후보', addHere: '+ 추가',
     addItem: '+ 일정', noItems: '아직 일정이 없어요', night: '숙박 {a}/{b}박', checkout: '체크아웃', booked: '예약완료', newItem: '새 일정', editItem: '일정 고치기', title: '이름', titlePh: '예: 점심 - 이치란',
-    date: '일정 (날짜)', endStay: '체크아웃 날짜', endMove: '돌아오는 날 (왕복이면)', time: '시간', timePh: '예: 15:00-16:30', isBooked: '예약 완료', cost: '비용', notes: '주요내용', save: '저장', desc: '간단한 설명', descPh: '예: 백제 때 만든 연못, 7월에 연꽃이 예뻐요', descWiki: '위키백과에서 가져오기', descBusy: '찾는 중…', descNone: '위키백과에서 못 찾았어요. 직접 적어 주세요.', wiki: '위키백과',
+    date: '일정 (날짜)', endStay: '체크아웃 날짜', endMove: '돌아오는 날 (왕복이면)', time: '시간', timePh: '예: 15:00-16:30', isBooked: '예약 완료', cost: '비용', notes: '주요내용', save: '저장', desc: '간단한 설명', descPh: '예: 백제 때 만든 연못, 7월에 연꽃이 예뻐요', descWiki: '설명 가져오기', descBusy: '찾는 중…', descNone: '설명을 못 찾았어요. 직접 적어 주세요.', wiki: '위키백과',
     cancel: '취소', del: '삭제', delItemQ: '"{t}" 일정을 지울까요?', map: '구글 지도', copied: '복사했어요', bookDone: '예약 완료', bookOf: '{a} / {b}', stays: '숙소', moves: '이동', others: '그 밖의 예약',
     gaps: '숙소가 없는 밤', noBook: '예약할 것이 없어요. 아래 ‘+ 예약할 것’으로 넣거나, 일정 창에서 ‘예약할 것’을 고르면 여기 모여요.', total: '총 비용', inLocal: '현지 통화로 {x}', budgetOf: '예산 {b}', left: '{x} 남음',
     over: '{x} 초과', byCat: '종류별', rate: '환율', fetchRate: '오늘 환율로', rateOk: '오늘 환율로 바꿨어요', rateFail: '환율을 불러오지 못했어요', noRate: '환율이 없어서 유로로 못 바꾼 비용이 있어요', conv: '바로 환산',
@@ -530,7 +530,7 @@ const T = {
     cats: { move: 'Fahrt', stay: 'Unterkunft', food: 'Essen', cafe: 'Café', see: 'Ausflug', shop: 'Einkauf', etc: 'Sonstiges' }, dayNo: 'Tag {n}', today: 'Heute',
     cand: 'Ohne Datum · Ideen', addHere: '+ Hinzufügen', addItem: '+ Eintrag', noItems: 'Noch keine Einträge', night: 'Nacht {a}/{b}', checkout: 'Check-out',
     booked: 'gebucht', newItem: 'Neuer Eintrag', editItem: 'Eintrag bearbeiten', title: 'Name', titlePh: 'z. B. Mittagessen – Ichiran', date: 'Datum', endStay: 'Abreise',
-    endMove: 'Rückweg (bei Hin und Zurück)', time: 'Uhrzeit', timePh: 'z. B. 15:00-16:30', isBooked: 'gebucht', cost: 'Kosten', notes: 'Notiz', save: 'Speichern', desc: 'Kurzbeschreibung', descPh: 'z. B. Teich aus der Baekje-Zeit, im Juli Lotusblüte', descWiki: 'Aus Wikipedia holen', descBusy: 'Suche …', descNone: 'Nicht in Wikipedia gefunden – bitte selbst eintragen.', wiki: 'Wikipedia',
+    endMove: 'Rückweg (bei Hin und Zurück)', time: 'Uhrzeit', timePh: 'z. B. 15:00-16:30', isBooked: 'gebucht', cost: 'Kosten', notes: 'Notiz', save: 'Speichern', desc: 'Kurzbeschreibung', descPh: 'z. B. Teich aus der Baekje-Zeit, im Juli Lotusblüte', descWiki: 'Beschreibung holen', descBusy: 'Suche …', descNone: 'Keine Beschreibung gefunden – bitte selbst eintragen.', wiki: 'Wikipedia',
     cancel: 'Abbrechen', del: 'Löschen', delItemQ: '„{t}“ löschen?', map: 'Google Maps', copied: 'Kopiert', bookDone: 'Gebucht', bookOf: '{a} von {b}', stays: 'Unterkünfte',
     moves: 'Fahrten', others: 'Weitere Buchungen', gaps: 'Nächte ohne Unterkunft', noBook: 'Nichts zu buchen. Wähle im Eintrag „zu buchen“, dann erscheint er hier.',
     total: 'Gesamt', inLocal: 'in Landeswährung {x}', budgetOf: 'Budget {b}', left: '{x} übrig', over: '{x} drüber', byCat: 'Nach Art', rate: 'Kurs',
@@ -1382,6 +1382,30 @@ async function googleSearch(q, tr, limit, extra) {
   if (pts.length) req.locationBias = { center: { lat: median(pts.map((x) => x.lat)), lng: median(pts.map((x) => x.lng)) }, radius: 50000 };
   const { places } = await Place.searchByText(req);
   return (places || []).map((p) => ({ lat: p.location.lat(), lng: p.location.lng(), pid: p.id, name: [p.displayName, p.formattedAddress].filter(Boolean).join(', ') }));
+}
+// Einzeiler von Google Maps ("Meereshöhle mit Tropfsteinen") zum Ort / 구글 지도의 한 줄 설명
+async function googleDesc(name, loc) {
+  if (!useGoogle() || !gmBudget('search', 50)) return null;
+  const gm = await loadGoogle();
+  const { Place } = await gm.importLibrary('places');
+  const near = (p) => !loc || !isFinite(loc.lat) || km(loc, { lat: p.location.lat(), lng: p.location.lng() }) < 30;
+  let p = null;
+  if (loc && loc.pid) {
+    p = new Place({ id: loc.pid, requestedLanguage: ui.lang });
+    await p.fetchFields({ fields: ['displayName', 'location', 'editorialSummary'] });
+  } else {
+    const req = { textQuery: cleanName(name), fields: ['id', 'displayName', 'location', 'editorialSummary'], maxResultCount: 3, language: ui.lang };
+    if (loc && isFinite(loc.lat)) req.locationBias = { center: { lat: loc.lat, lng: loc.lng }, radius: 20000 };
+    else { const cc = flagCC((trips[ui.trip] || {}).icon); if (cc) req.region = cc; }
+    const { places } = await Place.searchByText(req);
+    p = (places || []).find((x) => x.location && near(x) && x.editorialSummary) || null;
+  }
+  return p && p.editorialSummary && near(p) ? { text: p.editorialSummary.trim(), url: '' } : null;
+}
+// Erst Google (kurz, auch für kleine Orte), sonst Wikipedia / 먼저 구글(짧고 작은 곳도 있음), 없으면 위키백과
+async function placeDesc(name, loc, lang) {
+  try { const g = await googleDesc(name, loc); if (g) return g; } catch (e) { console.warn(e); }
+  return wikiDesc(name, loc, lang);
 }
 async function geocode(q, tr, limit = 1, extra = []) {
   if (useGoogle() && gmBudget('search', 50)) return googleSearch(q, tr, limit, extra);
@@ -2456,7 +2480,7 @@ function itemSheet(tr, it, defaults = {}) {
       if (!f.title.value.trim()) { f.title.focus(); return; }
       b.disabled = true; b.innerHTML = `${ms('hourglass_empty')} ${esc(t('descBusy'))}`;
       try {
-        const r = await wikiDesc(f.title.value, loc, ui.lang);
+        const r = await placeDesc(f.title.value, loc, ui.lang);
         if (r) { f.desc.value = r.text; f.descUrl.value = r.url; } else toast(t('descNone'));
       } catch (err) { console.warn(err); toast(t('descNone')); }
       b.disabled = false; b.innerHTML = old;
