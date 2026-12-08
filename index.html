@@ -15,7 +15,7 @@
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&icon_names=add,attractions,auto_stories,backpack,beach_access,bed,bedtime,castle,check,check_circle,checklist,checkroom,cloud,cloud_done,cloud_off,cloud_sync,cloud_upload,confirmation_number,cookie,credit_card,directions_boat,directions_bus,directions_car,downhill_skiing,edit,edit_note,event,event_available,face,flight,foggy,gondola_lift,group,headphones,hiking,hourglass_empty,icecream,link,local_cafe,local_drink,local_taxi,location_on,luggage,map,menu_book,near_me,open_in_new,park,partly_cloudy_day,payments,pending,pets,photo_library,pool,public,push_pin,rainy,restaurant,route,sailing,savings,schedule,settings,shopping_bag,sticky_note_2,sunny,thunderstorm,toys,train,umbrella,weather_snowy&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&icon_names=add,attractions,auto_stories,backpack,beach_access,bed,bedtime,castle,check,check_circle,checklist,checkroom,cloud,cloud_done,cloud_off,cloud_sync,cloud_upload,confirmation_number,cookie,credit_card,directions_boat,directions_bus,directions_car,downhill_skiing,edit,edit_note,event,event_available,face,flight,foggy,gondola_lift,group,headphones,hiking,hourglass_empty,icecream,link,local_cafe,local_drink,local_taxi,location_on,luggage,map,menu_book,near_me,open_in_new,park,partly_cloudy_day,payments,pending,person,pets,photo_library,pool,public,push_pin,rainy,restaurant,route,sailing,savings,schedule,settings,shopping_bag,sticky_note_2,sunny,thunderstorm,toys,train,umbrella,weather_snowy&display=block">
 <title>여행</title>
 <style>
 /* Aussehen „Bordkarte“: hellblauer Himmel, weiße Tickets mit Abrisskante und Strichcode, Navy-Schrift, Koralle als Akzent.
@@ -261,6 +261,12 @@ h2:first-child { margin-top: 2px; }
 .it .t { font-weight: 700; font-size: 16.5px; line-height: 1.35; overflow-wrap: anywhere; }
 .it .m { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 14px; color: var(--muted); align-items: center; }
 .it .m .tm { color: var(--c); font-weight: 700; }
+.two.cost3 { grid-template-columns: minmax(0, 1fr) 92px 96px; }
+.nppl { display: flex; align-items: center; gap: 2px; padding-top: 0; padding-bottom: 0; color: var(--muted); font-weight: 600; }
+.nppl input { min-width: 0; width: 100%; border: 0; background: none; font: inherit; color: var(--ink); text-align: center; padding: 0; outline: none; }
+.cost-hint { font-weight: 500; font-size: 12.5px; }
+.cost-sum { margin: 6px 2px 0; font-weight: 700; color: var(--ink); }
+.it .m .per { margin-left: 4px; font-weight: 500; opacity: .8; }
 .it .ds { font-size: 14px; line-height: 1.4; color: var(--ink); opacity: .78; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .pop-ds { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--muted); max-width: 240px; }
 .wiki-btn { margin-top: 6px; }
@@ -486,7 +492,7 @@ const T = {
     next: '다음 여행', back: '여행', tabs: { plan: '일정', book: '예약', money: '가계부', check: '할 일·짐', memo: '메모', today: '오늘', eat: '맛집' },
     cats: { move: '이동', stay: '숙소', food: '맛집', cafe: '카페', see: '관광', shop: '쇼핑', etc: '기타' }, dayNo: '{n}일차', today: '오늘', cand: '날짜 미정 · 후보', addHere: '+ 추가',
     addItem: '+ 일정', noItems: '아직 일정이 없어요', night: '숙박 {a}/{b}박', checkout: '체크아웃', booked: '예약완료', newItem: '새 일정', editItem: '일정 고치기', title: '이름', titlePh: '예: 점심 - 이치란',
-    date: '일정 (날짜)', endStay: '체크아웃 날짜', endMove: '돌아오는 날 (왕복이면)', time: '시간', timePh: '예: 15:00-16:30', isBooked: '예약 완료', cost: '비용', notes: '주요내용', save: '저장', desc: '간단한 설명', descPh: '예: 백제 때 만든 연못, 7월에 연꽃이 예뻐요', descWiki: '설명 가져오기', descBusy: '찾는 중…', descNone: '설명을 못 찾았어요. 직접 적어 주세요.', wiki: '위키백과',
+    date: '일정 (날짜)', endStay: '체크아웃 날짜', endMove: '돌아오는 날 (왕복이면)', time: '시간', timePh: '예: 15:00-16:30', isBooked: '예약 완료', cost: '비용', notes: '주요내용', save: '저장', nPpl: '인원', nPplHint: '· 인원을 넣으면 1인당 금액으로 계산', perSum: '1인 {a} × {n}명 = {x}', desc: '간단한 설명', descPh: '예: 백제 때 만든 연못, 7월에 연꽃이 예뻐요', descWiki: '설명 가져오기', descBusy: '찾는 중…', descNone: '설명을 못 찾았어요. 직접 적어 주세요.', wiki: '위키백과',
     cancel: '취소', del: '삭제', delItemQ: '"{t}" 일정을 지울까요?', map: '구글 지도', copied: '복사했어요', bookDone: '예약 완료', bookOf: '{a} / {b}', stays: '숙소', moves: '이동', others: '그 밖의 예약',
     gaps: '숙소가 없는 밤', noBook: '예약할 것이 없어요. 아래 ‘+ 예약할 것’으로 넣거나, 일정 창에서 ‘예약할 것’을 고르면 여기 모여요.', total: '총 비용', inLocal: '현지 통화로 {x}', budgetOf: '예산 {b}', left: '{x} 남음',
     over: '{x} 초과', byCat: '종류별', rate: '환율', fetchRate: '오늘 환율로', rateOk: '오늘 환율로 바꿨어요', rateFail: '환율을 불러오지 못했어요', noRate: '환율이 없어서 유로로 못 바꾼 비용이 있어요', conv: '바로 환산',
@@ -530,7 +536,7 @@ const T = {
     cats: { move: 'Fahrt', stay: 'Unterkunft', food: 'Essen', cafe: 'Café', see: 'Ausflug', shop: 'Einkauf', etc: 'Sonstiges' }, dayNo: 'Tag {n}', today: 'Heute',
     cand: 'Ohne Datum · Ideen', addHere: '+ Hinzufügen', addItem: '+ Eintrag', noItems: 'Noch keine Einträge', night: 'Nacht {a}/{b}', checkout: 'Check-out',
     booked: 'gebucht', newItem: 'Neuer Eintrag', editItem: 'Eintrag bearbeiten', title: 'Name', titlePh: 'z. B. Mittagessen – Ichiran', date: 'Datum', endStay: 'Abreise',
-    endMove: 'Rückweg (bei Hin und Zurück)', time: 'Uhrzeit', timePh: 'z. B. 15:00-16:30', isBooked: 'gebucht', cost: 'Kosten', notes: 'Notiz', save: 'Speichern', desc: 'Kurzbeschreibung', descPh: 'z. B. Teich aus der Baekje-Zeit, im Juli Lotusblüte', descWiki: 'Beschreibung holen', descBusy: 'Suche …', descNone: 'Keine Beschreibung gefunden – bitte selbst eintragen.', wiki: 'Wikipedia',
+    endMove: 'Rückweg (bei Hin und Zurück)', time: 'Uhrzeit', timePh: 'z. B. 15:00-16:30', isBooked: 'gebucht', cost: 'Kosten', notes: 'Notiz', save: 'Speichern', nPpl: 'Personen', nPplHint: '· mit Personenzahl = Preis pro Person', perSum: '{a} × {n} Personen = {x}', desc: 'Kurzbeschreibung', descPh: 'z. B. Teich aus der Baekje-Zeit, im Juli Lotusblüte', descWiki: 'Beschreibung holen', descBusy: 'Suche …', descNone: 'Keine Beschreibung gefunden – bitte selbst eintragen.', wiki: 'Wikipedia',
     cancel: 'Abbrechen', del: 'Löschen', delItemQ: '„{t}“ löschen?', map: 'Google Maps', copied: 'Kopiert', bookDone: 'Gebucht', bookOf: '{a} von {b}', stays: 'Unterkünfte',
     moves: 'Fahrten', others: 'Weitere Buchungen', gaps: 'Nächte ohne Unterkunft', noBook: 'Nichts zu buchen. Wähle im Eintrag „zu buchen“, dann erscheint er hier.',
     total: 'Gesamt', inLocal: 'in Landeswährung {x}', budgetOf: 'Budget {b}', left: '{x} übrig', over: '{x} drüber', byCat: 'Nach Art', rate: 'Kurs',
@@ -1048,7 +1054,7 @@ function itemCard(it, tr, day, extra) {
     // Noch zu buchen und ein Link da: direkt zur Buchungsseite (Tippen auf den Rest öffnet wie immer den Eintrag)
     // 예약할 것 + 링크가 있으면 바로 예약 페이지로 (카드의 다른 곳을 누르면 지금처럼 일정 창)
     else if (it.need) { const u = bookUrl(it); meta.push(u ? `<span class="bk-go" role="link" data-act="book-link" data-url="${esc(u)}">${ms('open_in_new')} ${esc(t('bkGo'))}</span>` : `<span class="todo bk-todo">${ms('pending')} ${esc(t('bkNeed'))}</span>`); }
-    if (it.cost && it.cost.amount) meta.push(esc(money(it.cost.amount, it.cost.cur)));
+    if (it.cost && it.cost.amount) meta.push(esc(money(it.cost.amount, it.cost.cur)) + (perOf(it.cost) ? `<span class="per">(${esc(perOf(it.cost))})</span>` : ''));
   }
   if (((it.links && it.links.length) || URL_RE.test(it.notes || '')) && !(it.need && !it.booked && !isOut)) meta.push(ms('link')); // bei 예약하러 가기 nicht doppelt / 예약 버튼이 있으면 링크 아이콘은 생략
   URL_RE.lastIndex = 0;
@@ -1179,6 +1185,21 @@ const parseAmount = (v) => {
 const staysOn = (s, d) => isDate(s.date) && s.date <= d && d < (isDate(s.end) ? s.end : addDays(s.date, 1));
 const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
 const spendsOf = (tr) => vals(tr.spend).filter((s) => s.amount);
+// Preis pro Person × Personen: amount bleibt die Summe, dazu per und n / 1인당 금액 × 인원: amount는 합계, per·n 따로
+const perOf = (c) => (c && c.n > 1 && c.per ? `${money(c.per, c.cur)} × ${c.n}${t('ppl')}` : '');
+const costRow = (c, curs, big) => `<div class="fld"><span>${esc(t('cost'))} <small class="cost-hint">${esc(t('nPplHint'))}</small></span><div class="two cost3"><input class="in" name="amount" inputmode="decimal" value="${c.n > 1 && c.per ? c.per : c.amount ?? ''}" ${big ? 'style="font-size:22px;font-weight:800"' : ''} aria-label="${esc(t('cost'))}">
+  <label class="nppl in"><span>×</span><input name="nppl" inputmode="numeric" value="${c.n > 1 ? c.n : ''}" placeholder="1" aria-label="${esc(t('nPpl'))}"><span>${esc(t('ppl').trim())}</span></label>
+  <select class="in" name="cur" aria-label="${esc(t('cur'))}">${curs.map((x) => `<option ${x === (c.cur || 'EUR') ? 'selected' : ''}>${x}</option>`).join('')}</select></div><p class="note cost-sum" data-sum hidden></p></div>`;
+const readCost = (f) => {
+  const a = parseAmount(f.amount.value), n = parseInt(f.nppl.value, 10);
+  if (!a || isNaN(a)) return null;
+  return n > 1 ? { amount: Math.round(a * n * 100) / 100, per: a, n } : { amount: a };
+};
+function wireCost(p, f) {
+  const box = p.querySelector('[data-sum]');
+  const upd = () => { const c = readCost(f); box.hidden = !(c && c.n); if (c && c.n) box.textContent = t('perSum', { a: money(c.per, f.cur.value), n: c.n, x: money(c.amount, f.cur.value) }); };
+  f.addEventListener('input', upd); f.addEventListener('change', upd); upd();
+}
 const SP_ICON = { food: 'restaurant', move: 'local_taxi', stay: 'bed', shop: 'shopping_bag', see: 'confirmation_number', etc: 'payments' };
 function spendLine(s, tr, withDate) {
   const e = eurOf(s, tr);
@@ -1980,12 +2001,12 @@ function moneyTab(tr) {
     const spendRow = (s) => {
       const e = eurOf(s, tr), split = (s.split || []).map((id) => pName(tr, id));
       return `<li><span class="dt">${s.date ? esc(md(s.date)) : '–'}</span><button class="x" data-act="edit-spend" data-id="${s.id}">${ms(SP_ICON[s.cat] || 'payments')} ${esc(s.title ? tx(tr, s.title) : t('sp.' + (s.cat || 'etc')))}
-        ${depTag(s)}${multi ? `<small>${ms('credit_card')} ${esc(pName(tr, s.payer || 'me'))}${split.length > 1 ? ` · ${ms('group')} ` + esc(split.join(', ')) : ''}</small>` : ''}</button>
+        ${depTag(s)}${perOf(s) ? `<small>${ms('person')} ${esc(perOf(s))}</small>` : ''}${multi ? `<small>${ms('credit_card')} ${esc(pName(tr, s.payer || 'me'))}${split.length > 1 ? ` · ${ms('group')} ` + esc(split.join(', ')) : ''}</small>` : ''}</button>
         <span class="am">${esc(money(s.amount, s.cur))}${s.cur !== 'EUR' && e != null ? `<small>${esc(money(e, 'EUR'))}</small>` : ''}</span></li>`;
     };
     const planRow = (x) => {
       const e = eurOf(x.due, tr);
-      const sub = x.paidPart ? `<small class="dep">${ms('savings')} ${esc(t('depPaid', { a: money(x.paidPart, x.cost.cur), b: money(x.cost.amount, x.cost.cur) }))}</small>` : x.booked ? `<small>${ms('event_available')} ${esc(t('booked'))}</small>` : '';
+      const sub = x.paidPart ? `<small class="dep">${ms('savings')} ${esc(t('depPaid', { a: money(x.paidPart, x.cost.cur), b: money(x.cost.amount, x.cost.cur) }))}</small>` : (x.booked ? `<small>${ms('event_available')} ${esc(t('booked'))}</small>` : '') + (perOf(x.cost) ? `<small>${ms('person')} ${esc(perOf(x.cost))}</small>` : '');
       return `<li class="plan"><span class="dt">${x.date ? esc(md(x.date)) : '–'}</span><button class="x" data-act="edit-item" data-id="${x.id}">${ms(icon(x))} ${esc(tx(tr, x.title))}${sub}</button>
         <span class="am">${esc(money(x.due.amount, x.due.cur))}${x.due.cur !== 'EUR' && e != null ? `<small>${esc(money(e, 'EUR'))}</small>` : ''}</span>
         <button class="to-spend" data-act="plan-to-spend" data-id="${x.id}">${ms('check')} ${esc(t('toSpend'))}</button></li>`;
@@ -2033,8 +2054,7 @@ function spendSheet(tr, s, pre) {
   const curs = [...new Set([tr.cur || 'EUR', 'EUR', s.cur || 'EUR'])];
   const split = s.split && s.split.length ? s.split : [s.payer || 'me'];
   openSheet(`<h3>${esc(t(isNew ? 'spendNew' : 'spendEdit'))}</h3><form data-form="spendx">
-    <div class="fld"><span>${esc(t('cost'))}</span><div class="two" style="grid-template-columns:1fr 110px"><input class="in" name="amount" inputmode="decimal" value="${s.amount ?? ''}" style="font-size:22px;font-weight:800" aria-label="${esc(t('cost'))}">
-      <select class="in" name="cur" aria-label="${esc(t('cur'))}">${curs.map((c) => `<option ${c === (s.cur || 'EUR') ? 'selected' : ''}>${c}</option>`).join('')}</select></div></div>
+    ${costRow({ amount: s.amount, per: s.per, n: s.n, cur: s.cur || 'EUR' }, curs, true)}
     <div class="cats">${['food', 'move', 'stay', 'shop', 'see', 'etc'].map((c) => `<label class="c-${c}"><input type="radio" name="cat" value="${c}" ${(s.cat || 'etc') === c ? 'checked' : ''}><span>${ms(SP_ICON[c])} ${esc(t('sp.' + c))}</span></label>`).join('')}</div>
     ${s.item && isNew ? `<p class="note dep-hint">${ms('savings')} ${esc(t('depHint'))}</p>` : ''}
     <label class="fld"><span>${esc(t('spendTitle'))}</span><input class="in" name="title" value="${esc(s.title || '')}" placeholder="${esc(t('spendPh'))}" autocomplete="off"></label>
@@ -2056,9 +2076,10 @@ function spendSheet(tr, s, pre) {
       const on = new Set([...f.querySelectorAll('[name=split]:checked')].map((x) => x.value));
       let sum = 0;
       box.querySelectorAll('[data-pid]').forEach((row) => { row.hidden = !on.has(row.dataset.pid); if (!row.hidden) sum += parseAmount(row.querySelector('input').value) || 0; });
-      const left = Math.round(((parseAmount(f.amount.value) || 0) - sum) * 100) / 100;
+      const left = Math.round((((readCost(f) || {}).amount || 0) - sum) * 100) / 100;
       p.querySelector('[data-left]').textContent = left ? t('amtLeft', { x: money(left, f.cur.value) }) : '✓';
     };
+    wireCost(p, f);
     syncAmts();
     f.addEventListener('input', syncAmts);
     f.addEventListener('change', (e) => {
@@ -2069,8 +2090,9 @@ function spendSheet(tr, s, pre) {
     });
     f.addEventListener('submit', (e) => {
       e.preventDefault();
-      const amount = parseAmount(f.amount.value);
-      if (!amount || isNaN(amount)) { f.amount.focus(); return; }
+      const rc = readCost(f);
+      if (!rc) { f.amount.focus(); return; }
+      const amount = rc.amount;
       const payer = f.payer ? f.payer.value : ppl[0].id;
       let sp = f.split ? [...f.querySelectorAll('[name=split]:checked')].map((x) => x.value) : [payer];
       if (!sp.length) sp = [payer];
@@ -2084,6 +2106,7 @@ function spendSheet(tr, s, pre) {
       const v = withGrp(tr, { ...s, amount, cur: f.cur.value, cat: f.cat.value || 'etc', title: f.title.value.trim(), date: f.date.value || def, payer, split: sp, t: s.t || Date.now() });
       if (mode && (modeTouched || mode !== SPLIT_DEF(v.cat))) v.mode = mode; else delete v.mode;
       if (amts) v.amts = amts; else delete v.amts;
+      if (rc.n) { v.per = rc.per; v.n = rc.n; } else { delete v.per; delete v.n; }
       write([[['trips', tr.id, 'spend', s.id], v], touch(tr.id)]);
       closeSheet();
     });
@@ -2453,8 +2476,7 @@ function itemSheet(tr, it, defaults = {}) {
     <div class="two"><label class="toggle"><input type="checkbox" name="need" ${needBook(it) ? 'checked' : ''}>${esc(t('bkNeed'))}</label>
     <label class="toggle"><input type="checkbox" name="booked" ${it.booked ? 'checked' : ''}>${esc(t('bkDone'))}</label></div>
     <label class="fld" data-bklink ${it.booked ? 'hidden' : ''}><span>${esc(t('bookLink'))}</span><textarea class="in" name="links" rows="2" style="min-height:60px" placeholder="https://…">${esc(links)}</textarea></label>
-    <div class="fld"><span>${esc(t('cost'))}</span><div class="two" style="grid-template-columns:1fr 110px"><input class="in" name="amount" inputmode="decimal" value="${cost.amount ?? ''}" aria-label="${esc(t('cost'))}">
-      <select class="in" name="cur" aria-label="${esc(t('cur'))}">${curOpts.map((c) => `<option ${c === (cost.cur || tr.cur || 'EUR') ? 'selected' : ''}>${c}</option>`).join('')}</select></div></div>
+    ${costRow({ ...cost, cur: cost.cur || tr.cur || 'EUR' }, curOpts)}
     <div class="fld"><span>${esc(t('loc'))}</span>
       <div class="set-row"><span id="loc-txt" class="note" style="margin:0;flex:1;min-width:120px"></span>
         <button type="button" class="btn small ghost" data-loc="clear">${esc(t('locClear'))}</button></div>
@@ -2474,6 +2496,7 @@ function itemSheet(tr, it, defaults = {}) {
       p.querySelector('[data-endl]').textContent = t(c === 'stay' ? 'endStay' : 'endMove');
     };
     syncEnd();
+    wireCost(p, f);
     // Kurzbeschreibung: bei Sehenswürdigkeiten (oder wenn schon eine da ist) / 간단한 설명: 관광지이거나 이미 적혀 있으면
     const syncDesc = () => { p.querySelector('[data-desc]').hidden = !(f.cat.value === 'see' || f.desc.value.trim()); };
     syncDesc();
@@ -2571,14 +2594,14 @@ function itemSheet(tr, it, defaults = {}) {
     if (isNew) setTimeout(() => f.title.focus(), 250);
     f.addEventListener('submit', (e) => {
       e.preventDefault();
-      const amount = parseAmount(f.amount.value);
+      const rc = readCost(f);
       const x = {
         ...it, cat: f.cat.value || (defaults.eat ? 'food' : 'etc'), days: isSpanCat(f.cat.value) ? [] : [...picked].filter((d) => d !== f.date.value).sort(), title: f.title.value.trim(), date: f.date.value || '', end: (f.cat.value === 'stay' || f.cat.value === 'move') ? (f.end.value || '') : '',
         time: f.time.value.trim(), notes: f.notes.value.trim(), desc: f.desc.value.trim(), descUrl: f.descUrl.value, booked: f.booked.checked, code: it.code || '',
         links: f.links.value.split(/\s+/).map((s) => s.trim()).filter((s) => /^https?:\/\//.test(s)),
         order: it.order ?? Date.now() / 1000,
       };
-      if (!isNaN(amount) && amount) x.cost = { amount, cur: f.cur.value }; else delete x.cost;
+      if (rc) x.cost = { ...rc, cur: f.cur.value }; else delete x.cost;
       if (!x.days.length || !x.date) delete x.days;
       // 예약 완료도 need를 켜 둠 (완료를 풀면 '예약할 것'으로 돌아가게) / gebucht behält need, falls die Buchung aufgehoben wird
       delete x.noBook;
@@ -2766,7 +2789,7 @@ const ACT = {
   'plan-to-spend': (b) => {
     const tr = cur(), x = tr.items[b.dataset.id];
     if (!x || !x.cost) return;
-    spendSheet(tr, null, { date: isDate(x.date) && x.date <= today() ? x.date : today(), amount: dueOf(tr, x).left || x.cost.amount, cur: x.cost.cur, cat: x.cat === 'cafe' ? 'food' : ['move', 'stay', 'food', 'see', 'shop'].includes(x.cat) ? x.cat : 'etc', title: x.title, item: x.id, ...(groupsOf(tr).length > 1 && { grp: x.grp || '' }) });
+    spendSheet(tr, null, { date: isDate(x.date) && x.date <= today() ? x.date : today(), amount: dueOf(tr, x).left || x.cost.amount, cur: x.cost.cur, ...(x.cost.n > 1 && !dueOf(tr, x).paid && { per: x.cost.per, n: x.cost.n }), cat: x.cat === 'cafe' ? 'food' : ['move', 'stay', 'food', 'see', 'shop'].includes(x.cat) ? x.cat : 'etc', title: x.title, item: x.id, ...(groupsOf(tr).length > 1 && { grp: x.grp || '' }) });
   },
   'edit-spend': (b) => spendSheet(cur(), cur().spend[b.dataset.id]),
   'del-spendx': (b) => { const s = cur().spend[b.dataset.id]; closeSheet(); if (s) delUndo(['trips', ui.trip, 'spend', s.id], s.title); },

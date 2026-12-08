@@ -395,7 +395,11 @@
       if (r.body) x.body = r.body; else delete x.body;
       if (r.links.length) x.links = r.links; else delete x.links;
       const s = n.dbs[r.ndb] || {};
-      if (r.num != null) x.cost = { amount: r.num, cur: s.cur || trip.cur || 'EUR' }; else delete x.cost;
+      if (r.num != null) {
+        // Pro-Person-Angabe aus der App behalten, solange die Summe in Notion gleich ist / 노션 합계가 같으면 앱의 1인당·인원 유지
+        const o = ex && ex.cost;
+        x.cost = { amount: r.num, cur: s.cur || trip.cur || 'EUR', ...(o && o.n > 1 && Math.abs(o.amount - r.num) < 0.01 && { per: o.per, n: o.n }) };
+      } else delete x.cost;
       if (xd.length) x.xdates = xd; else delete x.xdates;
       if (days.length) x.days = days; else delete x.days;
       delete x.mt;
