@@ -15,7 +15,7 @@
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&icon_names=add,attractions,auto_stories,backpack,beach_access,bed,bedtime,castle,check,check_circle,checklist,checkroom,cloud,cloud_done,cloud_off,cloud_sync,cloud_upload,confirmation_number,cookie,credit_card,directions_boat,directions_bus,directions_car,downhill_skiing,edit,edit_note,event,event_available,face,flight,foggy,gondola_lift,group,headphones,hiking,hourglass_empty,icecream,link,local_cafe,local_drink,local_taxi,location_on,luggage,map,menu_book,near_me,open_in_new,park,partly_cloudy_day,payments,pending,person,pets,photo_library,pool,public,push_pin,rainy,restaurant,route,sailing,savings,schedule,settings,shopping_bag,sticky_note_2,sunny,thunderstorm,toys,train,umbrella,weather_snowy&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&icon_names=add,attractions,auto_stories,backpack,beach_access,bed,bedtime,castle,check,check_circle,checklist,checkroom,cloud,cloud_done,cloud_off,cloud_sync,cloud_upload,confirmation_number,cookie,credit_card,directions_boat,directions_bus,directions_car,downhill_skiing,edit,edit_note,event,event_available,face,flight,foggy,gondola_lift,group,headphones,hiking,hourglass_empty,icecream,link,local_cafe,local_drink,local_taxi,location_on,luggage,map,menu_book,near_me,open_in_new,park,partly_cloudy_day,payments,pending,person,pets,photo_library,pool,public,push_pin,rainy,restaurant,route,sailing,savings,schedule,settings,shopping_bag,sticky_note_2,sunny,swap_horiz,thunderstorm,toys,train,umbrella,weather_snowy&display=block">
 <title>여행</title>
 <style>
 /* Aussehen „Bordkarte“: hellblauer Himmel, weiße Tickets mit Abrisskante und Strichcode, Navy-Schrift, Koralle als Akzent.
@@ -142,9 +142,12 @@ h2:first-child { margin-top: 2px; }
 .lines li .x small { display: block; font-size: 12.5px; color: var(--muted); font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
 .lines.bal li { align-items: center; }
 .lines.bal li > span:last-child { font-weight: 800; white-space: nowrap; }
-.settle { display: grid; grid-template-columns: auto auto auto 1fr; gap: 8px; align-items: center; padding: 6px 0; font-size: 16px; }
+.settle { display: grid; grid-template-columns: auto auto auto 1fr auto; gap: 8px; align-items: center; padding: 6px 0; font-size: 16px; }
 .settle span[aria-hidden] { color: var(--coral); font-weight: 900; }
 .settle .amt { justify-self: end; font-weight: 900; font-size: 17px; }
+.settle .xfer-done { margin: 0; padding: 3px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--line); white-space: nowrap; }
+.xfer-h { display: flex; align-items: center; gap: 6px; margin: 14px 0 2px; font-size: 15px; color: var(--muted); }
+.xfer-h .ms { font-size: 18px; }
 .c-pp { --c: var(--brand); }
 .wx { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; color: var(--muted); font-weight: 600; }
 .wx b { color: var(--ink); font-weight: 800; }
@@ -518,7 +521,7 @@ const T = {
     visitedFinding: '여행지 위치를 찾는 중…', openTrip: '여행 열기', bookLink: '예약 링크 (한 줄에 하나)', splitFriends: '일행과 나누기', toSpend: '계산했어요', depPaid: '{a} 냄 · 전체 {b}', depOf: '선금 · {t}', restOf: '잔금 · {t}', depHint: '선금(예약금)만 냈으면 낸 금액만 적으세요. 나머지는 ‘현지에서 계산할 것’에 남아요.', noPaid: '아직 계산한 게 없어요.', noDue: '현지에서 낼 금액이 없어요.', dueHint: '일정에 넣은 금액 중 아직 안 낸 것이에요. 냈으면 ‘계산했어요’를 누르세요 (누가 냈는지도 고를 수 있어요).', plannedTag: '예약·계획', history: '내역',
     noMoney: '아직 비용이 없어요. 쓴 돈은 + 지출로, 예약 금액은 일정에 넣으면 여기 모여요.', us: '우리 가족', ppl: '명', addPerson: '+ 일행', personT: '일행', personName: '이름', personPh: '예: 지민네', personN: '인원 수',
     personNote: '‘인원수대로’ 나눌 때 쓰는 숫자예요. 어린아이는 0.5명으로 적어도 돼요. 예: 우리 가족 3.5명, 지민네 2명 → 3.5:2. 숙소·교통은 기본이 ‘가족마다 똑같이’라 인원 수와 상관없이 반반이에요.', personDelQ: '"{n}"을(를) 일행에서 뺄까요?',
-    personUsed: '이 일행이 들어간 지출이 있어서 뺄 수 없어요', ledgerTotal: '총 지출', paid: '낸 돈', share: '몫', gets: '받을 돈 {x}', owes: '낼 돈 {x}', settle: '정산', settleNone: '정산할 게 없어요',
+    personUsed: '이 일행이 들어간 지출이 있어서 뺄 수 없어요', ledgerTotal: '총 지출', paid: '낸 돈', share: '몫', gets: '받을 돈 {x}', owes: '낼 돈 {x}', settle: '정산', settleNone: '정산할 게 없어요', xferAdd: '주고받은 돈 기록', xferT: '주고받은 돈', xferList: '주고받은 돈', xferFrom: '보낸 사람', xferTo: '받은 사람', xferPh: '예: 숙소비 미리 받음', xferNote: '일행끼리 주고받은 돈은 정산에만 들어가고, 총 비용에는 들어가지 않아요.', xferHint: '숙소비처럼 일행이 미리 보내 준 돈이 있으면 ‘주고받은 돈 기록’에 적어 두세요. 정산에서 빠져요.', xferDone: '정산했어요', xferSame: '보낸 사람과 받은 사람이 같아요', sentX: '보냄 {x}', gotX: '받음 {x}',
     copySettle: '정산 내용 복사', settleCopied: '복사했어요. 메신저에 붙여 보내세요', addSpend: '+ 지출', spendNew: '지출 기록', spendEdit: '지출 고치기', payer: '낸 사람', splitWith: '나눌 사람', spendTitle: '내용',
     spendDate: '날짜', mode: '이동 수단', modeAuto: '자동', modes: { plane: '비행기', car: '자동차', train: '기차', ship: '배' },
     passHead: { plane: 'BOARDING PASS · 탑승권', car: 'ROAD TRIP · 자동차 여행', train: 'TRAIN TICKET · 승차권', ship: 'BOARDING PASS · 승선권' }, addRecord: '지난 여행', recordT: '지난 여행 기록',
@@ -576,7 +579,7 @@ const T = {
     personName: 'Name', personPh: 'z. B. Familie Kim', personN: 'Personen',
     personNote: 'Zählt beim Teilen „nach Personen“. Kleine Kinder gern als 0,5. Beispiel: wir 3,5, Familie Kim 2 → 3,5:2. Unterkunft und Fahrten werden standardmäßig je Familie gleich geteilt.',
     personDelQ: '„{n}“ entfernen?', personUsed: 'Kommt in Ausgaben vor – kann nicht entfernt werden', ledgerTotal: 'Ausgaben gesamt', paid: 'bezahlt', share: 'Anteil',
-    gets: 'bekommt {x}', owes: 'zahlt {x}', settle: 'Ausgleich', settleNone: 'Alles ausgeglichen', copySettle: 'Abrechnung kopieren',
+    gets: 'bekommt {x}', owes: 'zahlt {x}', settle: 'Ausgleich', settleNone: 'Alles ausgeglichen', xferAdd: 'Überweisung eintragen', xferT: 'Geld zwischen Mitreisenden', xferList: 'Überweisungen', xferFrom: 'Von', xferTo: 'An', xferPh: 'z. B. Anteil Unterkunft vorab', xferNote: 'Zählt nur für den Ausgleich, nicht zu den Reisekosten.', xferHint: 'Hat jemand z. B. seinen Anteil an der Unterkunft schon überwiesen? Unter „Überweisung eintragen“ festhalten – dann fällt er aus dem Ausgleich.', xferDone: 'Erledigt', xferSame: 'Von und An sind dieselbe Person', sentX: 'gesendet {x}', gotX: 'erhalten {x}', copySettle: 'Abrechnung kopieren',
     settleCopied: 'Kopiert – im Messenger einfügen', addSpend: '+ Ausgabe', spendNew: 'Ausgabe eintragen', spendEdit: 'Ausgabe bearbeiten', payer: 'Bezahlt von',
     splitWith: 'Geteilt mit', spendTitle: 'Wofür', spendDate: 'Datum', mode: 'Reisemittel', modeAuto: 'Automatisch',
     modes: { plane: 'Flugzeug', car: 'Auto', train: 'Zug', ship: 'Schiff' },
@@ -1899,9 +1902,18 @@ function ledgerSpends(tr) {
   return spendsOf(tr).filter((s) => ui.grp == null || spendGrp(tr, s) === ui.grp);
 }
 const SPLIT_DEF = (cat) => (cat === 'stay' || cat === 'move' ? 'eq' : 'n');
-function balances(tr, spends) {
+// Geld zwischen Mitreisenden (z. B. Anteil fürs Hotel vorab überwiesen): zählt nur für die Abrechnung, nicht als Ausgabe
+// 일행끼리 주고받은 돈 (예: 숙소비 몫을 미리 받음): 정산에만 들어가고 지출에는 안 들어감
+const ledgerXfers = (tr) => vals(tr.xfer).filter((x) => x.amount && (ui.grp == null || spendGrp(tr, x) === ui.grp));
+const netOf = (b) => b.paid - b.share + b.out - b.in;
+function balances(tr, spends, xfers = []) {
   const ppl = peopleOf(tr), w = (id) => ((ppl.find((p) => p.id === id) || {}).n || 1);
-  const bal = Object.fromEntries(ppl.map((p) => [p.id, { paid: 0, share: 0 }]));
+  const bal = Object.fromEntries(ppl.map((p) => [p.id, { paid: 0, share: 0, out: 0, in: 0 }]));
+  for (const x of xfers) {
+    const e = eurOf(x, tr);
+    if (e == null || !bal[x.from] || !bal[x.to] || x.from === x.to) continue;
+    bal[x.from].out += e; bal[x.to].in += e;
+  }
   let total = 0;
   for (const s of spends) {
     const e = eurOf(s, tr);
@@ -1927,7 +1939,7 @@ function balances(tr, spends) {
 function settle(bal) {
   const cr = [], db = [];
   for (const [id, b] of Object.entries(bal)) {
-    const v = Math.round((b.paid - b.share) * 100) / 100;
+    const v = Math.round(netOf(b) * 100) / 100;
     if (v > 0.009) cr.push([id, v]); else if (v < -0.009) db.push([id, -v]);
   }
   cr.sort((a, b) => b[1] - a[1]); db.sort((a, b) => b[1] - a[1]);
@@ -2018,15 +2030,21 @@ function moneyTab(tr) {
     h += plans.length ? `<ul class="lines">${[...plans].sort(byDate).map(planRow).join('')}</ul><p class="note pay-note">${esc(t('dueHint'))}</p>` : `<p class="note">${esc(t('noDue'))}</p>`;
     }
   // Abrechnung / 정산
-  if (multi && spends.length) {
-    const { bal } = balances(tr, spends), tx = settle(bal);
+  const xfers = ledgerXfers(tr);
+  if (multi && (spends.length || xfers.length)) {
+    const { bal } = balances(tr, spends, xfers), tx = settle(bal);
     h += `<div class="card"><b>${esc(t('settle'))}</b><ul class="lines bal">${ppl.map((p) => {
-      const b = bal[p.id], v = b.paid - b.share;
-      return `<li><span class="x">${esc(p.name)}<small>${esc(t('paid'))} ${esc(money(b.paid, 'EUR', true))} · ${esc(t('share'))} ${esc(money(b.share, 'EUR', true))}</small></span>
+      const b = bal[p.id], v = netOf(b);
+      const moved = (b.out >= 0.005 ? ` · ${t('sentX', { x: money(b.out, 'EUR', true) })}` : '') + (b.in >= 0.005 ? ` · ${t('gotX', { x: money(b.in, 'EUR', true) })}` : '');
+      return `<li><span class="x">${esc(p.name)}<small>${esc(t('paid'))} ${esc(money(b.paid, 'EUR', true))} · ${esc(t('share'))} ${esc(money(b.share, 'EUR', true))}${esc(moved)}</small></span>
         <span class="${v >= 0 ? 'ok' : 'todo'}">${esc(v >= 0.005 ? t('gets', { x: money(v, 'EUR', true) }) : v <= -0.005 ? t('owes', { x: money(-v, 'EUR', true) }) : '±0')}</span></li>`;
     }).join('')}</ul>
-      ${tx.map(([a, b, x]) => `<div class="settle"><b>${esc(pName(tr, a))}</b><span aria-hidden="true">→</span><b>${esc(pName(tr, b))}</b><span class="amt">${esc(money(x, 'EUR', true))}</span></div>`).join('') || `<p class="note">${esc(t('settleNone'))}</p>`}
-      ${tx.length ? `<div class="set-row" style="margin-top:8px"><button class="btn small ghost" data-act="copy-settle">${esc(t('copySettle'))}</button></div>` : ''}</div>`;
+      ${tx.map(([a, b, x]) => `<div class="settle"><b>${esc(pName(tr, a))}</b><span aria-hidden="true">→</span><b>${esc(pName(tr, b))}</b><span class="amt">${esc(money(x, 'EUR', true))}</span>
+        <button class="to-spend xfer-done" data-act="add-xfer" data-from="${esc(a)}" data-to="${esc(b)}" data-amt="${x}">${ms('check')} ${esc(t('xferDone'))}</button></div>`).join('') || `<p class="note">${esc(t('settleNone'))}</p>`}
+      ${xfers.length ? `<h3 class="xfer-h">${ms('swap_horiz')} ${esc(t('xferList'))}</h3><ul class="lines">${[...xfers].sort((a, b) => (a.date || '').localeCompare(b.date || '')).map((x) => `<li><span class="dt">${x.date ? esc(md(x.date)) : '–'}</span><button class="x" data-act="edit-xfer" data-id="${esc(x.id)}">${esc(pName(tr, x.from))} → ${esc(pName(tr, x.to))}${x.note ? `<small>${esc(x.note)}</small>` : ''}</button>
+        <span class="am">${esc(money(x.amount, x.cur))}${x.cur !== 'EUR' && eurOf(x, tr) != null ? `<small>${esc(money(eurOf(x, tr), 'EUR'))}</small>` : ''}</span></li>`).join('')}</ul>` : ''}
+      <div class="set-row" style="margin-top:8px"><button class="btn small ghost" data-act="add-xfer">${ms('swap_horiz')} ${esc(t('xferAdd'))}</button>${tx.length ? `<button class="btn small ghost" data-act="copy-settle">${esc(t('copySettle'))}</button>` : ''}</div>
+      ${!xfers.length ? `<p class="note" style="margin:8px 2px 0">${esc(t('xferHint'))}</p>` : ''}</div>`;
   }
   const max = Math.max(1, ...Object.values(by));
   if (Object.keys(by).length) {
@@ -2041,9 +2059,9 @@ function moneyTab(tr) {
   return h;
 }
 function settleText(tr) {
-  const spends = ledgerSpends(tr), { bal, total } = balances(tr, spends);
+  const spends = ledgerSpends(tr), xfers = ledgerXfers(tr), { bal, total } = balances(tr, spends, xfers);
   const lines = [`${tr.icon || ''} ${placeName(tr.title)}${ui.grp ? ' · ' + ui.grp : ''} — ${t('settle')}`, `${t('ledgerTotal')}: ${money(total, 'EUR')}`];
-  for (const p of peopleOf(tr)) lines.push(`· ${p.name}: ${t('paid')} ${money(bal[p.id].paid, 'EUR', true)} / ${t('share')} ${money(bal[p.id].share, 'EUR', true)}`);
+  for (const p of peopleOf(tr)) { const b = bal[p.id]; lines.push(`· ${p.name}: ${t('paid')} ${money(b.paid, 'EUR', true)} / ${t('share')} ${money(b.share, 'EUR', true)}${b.out >= 0.005 ? ' / ' + t('sentX', { x: money(b.out, 'EUR', true) }) : ''}${b.in >= 0.005 ? ' / ' + t('gotX', { x: money(b.in, 'EUR', true) }) : ''}`); }
   for (const [a, b, x] of settle(bal)) lines.push(`→ ${pName(tr, a)} ➜ ${pName(tr, b)}: ${money(x, 'EUR', true)}`);
   return lines.join('\n');
 }
@@ -2108,6 +2126,36 @@ function spendSheet(tr, s, pre) {
       if (amts) v.amts = amts; else delete v.amts;
       if (rc.n) { v.per = rc.per; v.n = rc.n; } else { delete v.per; delete v.n; }
       write([[['trips', tr.id, 'spend', s.id], v], touch(tr.id)]);
+      closeSheet();
+    });
+  });
+}
+// Geld zwischen Mitreisenden eintragen (Vorauszahlung, Ausgleich) / 일행끼리 주고받은 돈 (미리 받은 숙소비, 정산 송금)
+function xferSheet(tr, x, pre) {
+  const isNew = !x, ppl = peopleOf(tr), other = (ppl.find((p) => p.id !== 'me') || ppl[1] || ppl[0]).id;
+  x = x || { id: uid('x'), date: today(), amount: '', cur: tr.cur || 'EUR', from: other, to: ppl.some((p) => p.id === 'me') ? 'me' : ppl[0].id, note: '', ...(pre || {}) };
+  const curs = [...new Set([tr.cur || 'EUR', 'EUR', x.cur || 'EUR'])];
+  const pick = (name, val) => `<div class="cats">${ppl.map((p) => `<label class="c-pp"><input type="radio" name="${name}" value="${esc(p.id)}" ${val === p.id ? 'checked' : ''}><span>${esc(p.name)}</span></label>`).join('')}</div>`;
+  openSheet(`<h3>${esc(t('xferT'))}</h3><form data-form="xfer">
+    <div class="fld"><span>${esc(t('cost'))}</span><div class="two" style="grid-template-columns:minmax(0,1fr) 110px"><input class="in" name="amount" inputmode="decimal" value="${x.amount ?? ''}" style="font-size:22px;font-weight:800" aria-label="${esc(t('cost'))}">
+      <select class="in" name="cur" aria-label="${esc(t('cur'))}">${curs.map((c) => `<option ${c === (x.cur || 'EUR') ? 'selected' : ''}>${c}</option>`).join('')}</select></div></div>
+    <div class="fld"><span>${esc(t('xferFrom'))}</span>${pick('from', x.from)}</div>
+    <div class="fld"><span>${esc(t('xferTo'))}</span>${pick('to', x.to)}</div>
+    <label class="fld"><span>${esc(t('spendTitle'))}</span><input class="in" name="note" value="${esc(x.note || '')}" placeholder="${esc(t('xferPh'))}" autocomplete="off"></label>
+    <label class="fld"><span>${esc(t('spendDate'))}</span><input class="in" type="date" name="date" value="${esc(x.date || '')}"></label>
+    <p class="note">${esc(t('xferNote'))}</p>
+    <div class="acts">${isNew ? `<button type="button" class="btn ghost" data-act="close">${esc(t('cancel'))}</button>` : `<button type="button" class="btn danger" data-act="del-xfer" data-id="${esc(x.id)}">${esc(t('del'))}</button>`}<button class="btn">${esc(t('save'))}</button></div>
+  </form>`, (p) => {
+    const f = p.querySelector('form');
+    if (isNew && !x.amount) setTimeout(() => f.amount.focus(), 250);
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const amount = parseAmount(f.amount.value);
+      if (!amount || isNaN(amount)) { f.amount.focus(); return; }
+      if (f.from.value === f.to.value) { toast(t('xferSame')); return; }
+      const v = withGrp(tr, { ...x, amount, cur: f.cur.value, from: f.from.value, to: f.to.value, note: f.note.value.trim(), date: f.date.value || today(), t: x.t || Date.now() });
+      if (!v.note) delete v.note;
+      write([[['trips', tr.id, 'xfer', v.id], v], touch(tr.id)]);
       closeSheet();
     });
   });
@@ -2797,9 +2845,12 @@ const ACT = {
   'edit-person': (b) => personSheet(cur(), peopleOf(cur()).find((p) => p.id === b.dataset.id)),
   'del-person': (b) => {
     const tr = cur(), id = b.dataset.id;
-    if (spendsOf(tr).some((s) => s.payer === id || (s.split || []).includes(id))) { toast(t('personUsed')); return; }
+    if (spendsOf(tr).some((s) => s.payer === id || (s.split || []).includes(id)) || vals(tr.xfer).some((x) => x.from === id || x.to === id)) { toast(t('personUsed')); return; }
     closeSheet(); delUndo(['trips', tr.id, 'people', id], pName(tr, id));
   },
+  'add-xfer': (b) => xferSheet(cur(), null, b.dataset.from ? { from: b.dataset.from, to: b.dataset.to, amount: +b.dataset.amt, cur: 'EUR', note: t('settle') } : null),
+  'edit-xfer': (b) => { const x = (cur().xfer || {})[b.dataset.id]; if (x) xferSheet(cur(), x); },
+  'del-xfer': (b) => { const x = (cur().xfer || {})[b.dataset.id]; closeSheet(); if (x) delUndo(['trips', ui.trip, 'xfer', x.id], x.note || t('xferList')); },
   'copy-settle': async () => { try { await navigator.clipboard.writeText(settleText(cur())); toast(t('settleCopied')); } catch { toast(t('copied')); } },
   'del-spend': (b) => { const s = cur().spend[b.dataset.id]; if (s) delUndo(['trips', ui.trip, 'spend', s.id], s.title); },
   'book-link': (b) => { if (/^https?:\/\//i.test(b.dataset.url)) window.open(b.dataset.url, '_blank', 'noopener'); },
